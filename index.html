@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="My Digital Store - Android apps ka digital marketplace">
+  <title>My Digital Store</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="logo">M</span><span>My Digital Store<small>Your Apps, Your Digital World</small></span></a>
+    <button id="installBtn" class="install" hidden>Install App</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WELCOME TO YOUR APP WORLD</p>
+      <h1>Apni pasand ke apps<br><em>ek hi jagah.</em></h1>
+      <p>Apps dekhein, details padhein aur safe source se download karein.</p>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="App search karein..." aria-label="App search"></label>
+      <div class="chips" id="categories"></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>Popular Apps</h2></div><span id="count"></span></section>
+    <section id="apps" class="apps" aria-live="polite"></section>
+    <section class="notice"><b>Safety note:</b> Download karne se pehle app ka developer, permissions aur source check karein. My Digital Store har third-party APK ki safety ki guarantee nahi deta.</section>
+  </main>
+  <footer><b>My Digital Store</b><span>Independent app directory · Not affiliated with Google Play</span><a href="privacy.html">Privacy & Contact</a></footer>
+  <script src="apps.js"></script><script src="app.js"></script>
+</body>
+</html>
