@@ -1,265 +1,73 @@
+function startVoice(){
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Findora Store</title>
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#fff;color:#211b3b;
- font-family:Arial,sans-serif;padding-bottom:85px
-}
-header{
- display:flex;align-items:center;gap:12px;
- padding:16px
-}
-.logo{
- width:58px;height:58px;border-radius:18px 18px 18px 5px;
- background:linear-gradient(135deg,#a900ff,#4314c9);
- display:grid;place-items:center;color:white;
- font-size:43px;font-weight:900;
- transform:skew(-5deg)
-}
-.brand{flex:1}
-.brand h1{margin:0;color:#4715bd;font-size:25px}
-.brand p{margin:5px 0 0;color:#756b91}
-.header-icon{font-size:25px;padding:5px}
-.categories{
- display:flex;overflow:auto;gap:9px;padding:10px 14px
-}
-.categories button{
- border:0;border-radius:30px;padding:14px 17px;
- background:#f0efff;font-size:14px;
- white-space:nowrap;color:#30265a
-}
-.search{
- margin:12px 15px 18px;padding:13px 16px;
- border:2px solid #e1d8ff;border-radius:35px;
- display:flex;gap:12px;align-items:center
-}
-.search span{font-size:27px;color:#8115ef}
-.search input{
- flex:1;min-width:0;border:0;outline:0;font-size:16px
-}
-.search button{border:0;background:none;font-size:21px}
-.hero{
- margin:0 15px 20px;border-radius:23px;overflow:hidden
-}
-.hero-art{
- min-height:230px;padding:20px;
- display:flex;align-items:center;justify-content:space-between;
- color:white;
- background:linear-gradient(130deg,#3511bd,#5c24ec,#39a9f5)
-}
-.hero-art h2{font-size:32px;margin:15px 0}
-.hero-art .big{font-size:85px}
-.hero-bottom{
- background:#f1edff;padding:17px;
- display:flex;align-items:center;gap:10px
-}
-.hero-bottom div{flex:1}
-.hero-bottom p{color:#655c82;font-size:14px}
-.view{
- border:0;background:#dcd2ff;color:#4817c7;
- padding:13px 22px;border-radius:25px;font-weight:bold
-}
-.section{padding:10px 15px 20px}
-.heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:15px
-}
-.heading h2{font-size:20px;margin:0}
-.heading span{color:#6819d5;font-size:25px}
-.games{display:flex;gap:13px;overflow-x:auto}
-.game{min-width:125px;width:125px}
-.game-img{
- height:120px;border-radius:22px;
- display:grid;place-items:center;font-size:55px;
- background:linear-gradient(135deg,#ffb83d,#e64da4,#6443ed)
-}
-.game:nth-child(2) .game-img{background:linear-gradient(135deg,#40d8ff,#5942dc)}
-.game:nth-child(3) .game-img{background:linear-gradient(135deg,#e4a46c,#3e3155)}
-.game:nth-child(4) .game-img{background:linear-gradient(135deg,#ff70b2,#5833dc)}
-.game h3{font-size:15px;line-height:1.3}
-.rating{
- display:inline-block;padding:5px 10px;
- background:#f0edff;color:#5017cf;border-radius:20px
-}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- height:76px;background:white;border-top:1px solid #eee;
- display:flex;justify-content:space-around;
- align-items:center
-}
-.nav button{
- background:none;border:0;color:#383448;
- display:flex;flex-direction:column;align-items:center;
- gap:5px;font-size:12px
-}
-.nav button span{font-size:25px}
-.nav button.active{color:#5b19db;font-weight:bold}
-.nav button.active span{
- background:#eee8ff;border-radius:25px;padding:5px 16px
-}
-.notice{
- padding:12px;margin:10px 15px;
- background:#f5f0ff;border-radius:15px;
- color:#5422b9;display:none
-}
-</style>
-</head>
+  if(!SpeechRecognition){
+    showMessage("Voice typing इस ब्राउज़र में उपलब्ध नहीं है।");
+    return;
+  }
 
-<body>
+  if(!navigator.onLine){
+    showMessage("Internet connection नहीं है।");
+    return;
+  }
 
-<header>
- <div class="logo">F</div>
- <div class="brand">
-  <h1>Findora Store</h1>
-  <p>Discover • Download • Enjoy</p>
- </div>
- <div class="header-icon">♧</div>
- <div class="header-icon">👤</div>
-</header>
+  const recognition = new SpeechRecognition();
 
-<div class="categories">
- <button onclick="showMessage('Top charts')">▥ Top charts</button>
- <button onclick="showMessage('Premium')">💎 Premium</button>
- <button onclick="showMessage('Children')">☆ Children</button>
- <button onclick="showMessage('Categories')">♧ Categories</button>
-</div>
+  // पहले चुनी गई भाषा
+  function getLanguage(){
+    const keys = ["selectedLanguage","appLanguage","findoraLanguage"];
 
-<div class="search">
- <span>⌕</span>
- <input id="search" placeholder="Search in Findora Store..."
- oninput="searchItems()">
- <button onclick="showMessage('Voice search will be added soon')">🎙</button>
-</div>
+    for(const key of keys){
+      const value = localStorage.getItem(key);
+      if(value) return value;
+    }
 
-<div id="notice" class="notice"></div>
+    return "hi-IN";
+  }
 
-<div class="hero">
- <div class="hero-art">
-  <div>
-   <b>✦ SPECIAL EVENT</b>
-   <h2>Findora<br>Store</h2>
-   <b>Discover • Download • Enjoy</b>
-  </div>
-  <div class="big">❄️</div>
- </div>
- <div class="hero-bottom">
-  <div>
-   <b>Explore the Findora Store-exclusive event</b>
-   <p>Get special rewards and more!</p>
-  </div>
-  <button class="view" onclick="showMessage('Welcome to Findora Store!')">View</button>
- </div>
-</div>
+  const languageMap = {
+    Hindi:"hi-IN",
+    English:"en-IN",
+    Bengali:"bn-IN",
+    Tamil:"ta-IN",
+    Telugu:"te-IN",
+    Marathi:"mr-IN",
+    Gujarati:"gu-IN",
+    Punjabi:"pa-IN",
+    Urdu:"ur-IN"
+  };
 
-<section class="section">
- <div class="heading">
-  <h2>🎮 Games to stay entertained</h2>
-  <span>➜</span>
- </div>
- <div class="games" id="games">
-  <div class="game">
-   <div class="game-img">🎯</div>
-   <h3>ScarFall 2.0</h3>
-   <span class="rating">4.1 ★</span>
-  </div>
-  <div class="game">
-   <div class="game-img">🏏</div>
-   <h3>Real Cricket Swipe</h3>
-   <span class="rating">4.3 ★</span>
-  </div>
-  <div class="game">
-   <div class="game-img">🎖️</div>
-   <h3>FAU-G Dominator</h3>
-   <span class="rating">4.3 ★</span>
-  </div>
-  <div class="game">
-   <div class="game-img">🏎️</div>
-   <h3>Asphalt 9</h3>
-   <span class="rating">4.5 ★</span>
-  </div>
-  <div class="game">
-   <div class="game-img">🏃</div>
-   <h3>Subway Surfers</h3>
-   <span class="rating">4.4 ★</span>
-  </div>
- </div>
-</section>
+  const selected = getLanguage();
+  recognition.lang = languageMap[selected] || selected;
 
-<section class="section">
- <div class="heading">
-  <h2>📱 Popular Apps</h2>
-  <span>➜</span>
- </div>
- <div class="games">
-  <div class="game">
-   <div class="game-img">📚</div>
-   <h3>Education Apps</h3>
-   <span class="rating">Explore</span>
-  </div>
-  <div class="game">
-   <div class="game-img">🎵</div>
-   <h3>Music Apps</h3>
-   <span class="rating">Explore</span>
-  </div>
-  <div class="game">
-   <div class="game-img">📷</div>
-   <h3>Photo Apps</h3>
-   <span class="rating">Explore</span>
-  </div>
- </div>
-</section>
+  recognition.continuous = false;
+  recognition.interimResults = false;
 
-<nav class="nav">
- <button class="active" onclick="changeTab(this,'Games')">
-  <span>🎮</span>Games
- </button>
- <button onclick="changeTab(this,'Apps')">
-  <span>▦</span>Apps
- </button>
- <button onclick="changeTab(this,'Search')">
-  <span>⌕</span>Search
- </button>
- <button onclick="changeTab(this,'Books')">
-  <span>▣</span>Books
- </button>
- <button onclick="changeTab(this,'You')">
-  <span>♙</span>You
- </button>
-</nav>
+  recognition.onstart = function(){
+    showMessage("🎙 बोलिए...");
+  };
 
-<script>
-function showMessage(message){
- const box=document.getElementById('notice');
- box.style.display='block';
- box.textContent=message;
+  recognition.onresult = function(event){
+    const words = event.results[0][0].transcript;
+
+    const search = document.getElementById("search");
+    search.value = words;
+
+    search.dispatchEvent(new Event("input"));
+  };
+
+  recognition.onerror = function(event){
+    if(event.error === "no-speech"){
+      showMessage("आपने कुछ नहीं बोला।");
+    }else if(event.error === "network"){
+      showMessage("Internet connection नहीं है।");
+    }else{
+      showMessage("दोबारा कोशिश करें।");
+    }
+  };
+
+  recognition.start();
 }
-function searchItems(){
- const value=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.game').forEach(item=>{
-  item.style.display=item.textContent.toLowerCase().includes(value)
-  ?'block':'none';
- });
-}
-function changeTab(button,name){
- document.querySelectorAll('.nav button').forEach(b=>{
-  b.classList.remove('active');
- });
- button.classList.add('active');
- if(name==='Search'){
-  document.getElementById('search').focus();
- }else{
-  showMessage(name+' section selected');
- }
-}
-</script>
-
-</body>
-</html>
