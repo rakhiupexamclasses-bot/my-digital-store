@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>FINDORA - AI Search Engine</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff;
+ color:#202124;
+}
+header{
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #eee;
+}
+.brand{
+ font-size:25px;
+ font-weight:900;
+ color:#1675ed;
+}
+nav{color:#444;font-size:14px}
+.hero{
+ text-align:center;
+ padding:75px 15px 30px;
+}
+.logo{
+ font-size:75px;
+}
+h1{
+ font-size:clamp(48px,10vw,76px);
+ margin:5px;
+ color:#1675ed;
+ letter-spacing:-3px;
+}
+.tagline{
+ color:#666;
+ font-size:18px;
+ margin:15px 0 30px;
+}
+.search{
+ max-width:680px;
+ margin:auto;
+ display:flex;
+ border:1px solid #ddd;
+ border-radius:40px;
+ padding:6px;
+ box-shadow:0 3px 15px #00000012;
+}
+.search:focus-within{
+ box-shadow:0 3px 18px #1675ed35;
+}
+input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ padding:14px;
+ font-size:17px;
+ border-radius:30px;
+}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:30px;
+ background:#1675ed;
+ color:white;
+ padding:13px 23px;
+ font-size:16px;
+ font-weight:bold;
+}
+.categories{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin:30px auto;
+ max-width:750px;
+}
+.category{
+ background:#f4f7fc;
+ color:#245080;
+ border:1px solid #e2eaf5;
+ border-radius:25px;
+ padding:12px 18px;
+ cursor:pointer;
+}
+#status{
+ margin:20px auto;
+ max-width:750px;
+ padding:0 15px;
+ text-align:center;
+}
+#results{
+ max-width:750px;
+ margin:25px auto;
+ padding:0 18px;
+}
+.result{
+ padding:17px 0;
+ border-bottom:1px solid #eee;
+}
+.result a{
+ color:#1769d2;
+ font-size:20px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.result p{
+ color:#555;
+ line-height:1.6;
+}
+.error{
+ color:#c62828;
+ background:#fff0f0;
+ padding:18px;
+ border-radius:12px;
+}
+footer{
+ margin-top:90px;
+ padding:30px 15px;
+ text-align:center;
+ background:#f5f8ff;
+ color:#555;
+}
+@media(max-width:600px){
+ header{padding:15px}
+ nav{font-size:11px}
+ .hero{padding-top:50px}
+ .logo{font-size:60px}
+ .search input{font-size:15px}
+ .search button{padding:12px 15px}
+ .category{padding:10px 13px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">🔎 FINDORA</div>
+ <nav>HOME | AI SEARCH | ABOUT</nav>
+</header>
+
+<section class="hero">
+ <div class="logo">🔍</div>
+ <h1>FINDORA</h1>
+ <p class="tagline">
+ Search Everything, Find Anything!
+ </p>
+
+ <form class="search" id="searchForm">
+  <input id="searchInput"
+   type="search"
+   placeholder="Search anything with FINDORA..."
+   required>
+  <button type="submit">Search</button>
+ </form>
+
+ <div class="categories">
+  <button class="category" type="button" onclick="searchType('web')">🌐 Web</button>
+  <button class="category" type="button" onclick="searchType('youtube')">▶️ YouTube</button>
+  <button class="category" type="button" onclick="searchType('images')">🖼️ Images</button>
+  <button class="category" type="button" onclick="searchType('news')">📰 News</button>
+ </div>
+</section>
+
+<div id="status">
+ Welcome to FINDORA Search Engine
+</div>
+
+<section id="results"></section>
+
+<footer>
+ <h2>🚀 FINDORA</h2>
+ <p>Your World of Search</p>
+ <p>Search Smart. Discover More.</p>
+ <small>© 2026 FINDORA</small>
+</footer>
+
+<script>
+const input=document.getElementById("searchInput");
+const results=document.getElementById("results");
+const statusBox=document.getElementById("status");
+
+function showError(){
+ statusBox.innerHTML=
+ '<div class="error">⚠️ FINDORA Internet Error!<br>Please check your internet connection and try again.</div>';
+ results.innerHTML="";
+}
+
+window.addEventListener("offline",showError);
+
+window.addEventListener("online",()=>{
+ statusBox.textContent="FINDORA is online. You can search now.";
+});
+
+async function searchType(type="web"){
+ const q=input.value.trim();
+
+ if(!q){
+  input.focus();
+  return;
+ }
+
+ if(!navigator.onLine){
+  showError();
+  return;
+ }
+
+ results.innerHTML="";
+ statusBox.textContent="FINDORA is searching...";
+
+ if(type==="youtube"){
+  window.open(
+   "https://www.youtube.com/results?search_query="+encodeURIComponent(q),
+   "_blank"
+  );
+  statusBox.textContent="FINDORA YouTube Search";
+  return;
+ }
+
+ if(type==="images"){
+  window.open(
+   "https://www.bing.com/images/search?q="+encodeURIComponent(q),
+   "_blank"
+  );
+  statusBox.textContent="FINDORA Images Search";
+  return;
+ }
+
+ if(type==="news"){
+  window.open(
+   "https://www.bing.com/news/search?q="+encodeURIComponent(q),
+   "_blank"
+  );
+  statusBox.textContent="FINDORA News Search";
+  return;
+ }
+
+ try{
+  const api=
+  "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="
+  +encodeURIComponent(q)+
+  "&format=json&origin=*&srlimit=8";
+
+  const response=await fetch(api);
+
+  if(!response.ok) throw new Error("Network error");
+
+  const data=await response.json();
+  const items=data.query.search;
+
+  if(items.length===0){
+   statusBox.textContent="FINDORA: No results found.";
+   return;
+  }
+
+  statusBox.textContent=
+  "FINDORA found "+items.length+" results";
+
+  items.forEach(item=>{
+   const div=document.createElement("div");
+   div.className="result";
+
+   const link=document.createElement("a");
+   link.textContent=item.title;
+   link.href="https://en.wikipedia.org/wiki/"+
+   encodeURIComponent(item.title.replace(/ /g,"_"));
+   link.target="_blank";
+   link.rel="noopener";
+
+   const p=document.createElement("p");
+   p.innerHTML=item.snippet+"...";
+
+   div.appendChild(link);
+   div.appendChild(p);
+   results.appendChild(div);
+  });
+
+ }catch(error){
+  if(!navigator.onLine){
+   showError();
+  }else{
+   statusBox.innerHTML=
+   '<div class="error">FINDORA could not load results. Please try again.</div>';
+  }
+ }
+}
+
+document.getElementById("searchForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+ searchType("web");
+});
+</script>
+
+</body>
+</html>
