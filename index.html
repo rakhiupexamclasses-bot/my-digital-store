@@ -1,33 +1,292 @@
-<!doctype html>
-<html lang="hi">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="My Digital Store - Android apps ka digital marketplace">
-  <title>My Digital Store</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="My Digital Store - FINDORA STORE">
+<title>My Digital Store</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f7f9fc;color:#202124;
+ font-family:Arial,sans-serif
+}
+header{
+ height:72px;background:white;display:flex;
+ align-items:center;justify-content:space-between;
+ padding:0 6%;border-bottom:1px solid #eee;
+ position:sticky;top:0;z-index:5
+}
+.brand{display:flex;align-items:center;gap:12px;
+ font-size:20px;font-weight:bold;color:#202124}
+.logo{background:linear-gradient(135deg,#4285f4,#7956db);
+ color:white;padding:11px;border-radius:13px}
+.small{font-size:11px;color:#777;font-weight:normal}
+button,select{cursor:pointer}
+.langbtn{
+ border:1px solid #ddd;background:white;
+ padding:10px 15px;border-radius:22px
+}
+.hero{
+ text-align:center;padding:65px 15px 35px;
+ background:linear-gradient(180deg,#edf4ff,#f7f9fc)
+}
+.eyebrow{color:#4285f4;font-weight:bold;font-size:12px}
+h1{font-size:clamp(35px,7vw,60px);margin:12px 0}
+h1 span{color:#4285f4}
+.subtitle{color:#687386}
+.search{
+ max-width:680px;margin:30px auto;
+ display:flex;background:white;padding:7px;
+ border:1px solid #e3e7ee;border-radius:40px;
+ box-shadow:0 5px 25px #0000000b
+}
+.search input{
+ flex:1;min-width:0;border:0;outline:0;
+ padding:13px 17px;font-size:16px
+}
+.primary{
+ border:0;border-radius:30px;
+ background:#4285f4;color:white;
+ padding:13px 24px;font-weight:bold
+}
+.section{max-width:1100px;margin:35px auto;padding:0 18px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center}
+.sectionhead h2{font-size:23px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.chip{
+ border:1px solid #e1e6ee;background:white;
+ padding:10px 17px;border-radius:25px;color:#444
+}
+.chip.active{background:#e8f0fe;color:#1967d2;border-color:#b8d2ff}
+.apps{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px
+}
+.card{
+ background:white;border:1px solid #e8ebf0;
+ border-radius:18px;padding:19px;
+ box-shadow:0 3px 15px #00000006
+}
+.app-top{display:flex;align-items:center;gap:13px}
+.app-icon{
+ width:55px;height:55px;background:#edf3ff;
+ border-radius:15px;display:grid;place-items:center;font-size:27px
+}
+.card h3{margin:0 0 6px;font-size:17px}
+.muted{color:#7b8492;font-size:12px}
+.desc{color:#596579;font-size:13px;line-height:1.6;min-height:40px}
+.download{
+ display:block;text-align:center;text-decoration:none;
+ background:#e8f0fe;color:#1967d2;
+ padding:11px;border-radius:25px;font-weight:bold
+}
+.download.disabled{background:#eee;color:#888}
+.ai{
+ background:linear-gradient(120deg,#173c86,#6249bd);
+ color:white;border-radius:22px;padding:28px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.ai h2{margin:0 0 8px}
+.ai p{color:#e2e8ff}
+.ai button{
+ background:white;color:#3157ad;border:0;
+ padding:13px 22px;border-radius:25px;font-weight:bold
+}
+.notice{
+ background:#fff8e8;padding:17px;border-radius:12px;
+ color:#6c572c;font-size:12px;line-height:1.6;margin:35px 0
+}
+footer{
+ background:#fff;border-top:1px solid #eee;
+ text-align:center;padding:30px;color:#687386
+}
+.overlay{
+ position:fixed;inset:0;background:#17233ddd;
+ z-index:20;display:none;align-items:center;
+ justify-content:center;padding:20px
+}
+.overlay.show{display:flex}
+.modal{
+ background:white;width:100%;max-width:440px;
+ padding:28px;border-radius:22px;text-align:center
+}
+.modal select{
+ width:100%;padding:14px;border:1px solid #ddd;
+ border-radius:12px;margin:18px 0;font-size:16px
+}
+.aiwindow{
+ display:none;position:fixed;bottom:20px;right:15px;
+ width:min(360px,calc(100% - 30px));background:white;
+ z-index:10;border-radius:18px;padding:20px;
+ box-shadow:0 5px 35px #0003
+}
+.aiwindow input{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:10px;margin:12px 0
+}
+@media(max-width:600px){
+ header{padding:0 15px}
+ .hero{padding-top:45px}
+ .apps{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-  <header class="top">
-    <a class="brand" href="./"><span class="logo">M</span><span>My Digital Store<small>Your Apps, Your Digital World</small></span></a>
-    <button id="installBtn" class="install" hidden>Install App</button>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">WELCOME TO YOUR APP WORLD</p>
-      <h1>Apni pasand ke apps<br><em>ek hi jagah.</em></h1>
-      <p>Apps dekhein, details padhein aur safe source se download karein.</p>
-      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="App search karein..." aria-label="App search"></label>
-      <div class="chips" id="categories"></div>
-    </section>
-    <section class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>Popular Apps</h2></div><span id="count"></span></section>
-    <section id="apps" class="apps" aria-live="polite"></section>
-    <section class="notice"><b>Safety note:</b> Download karne se pehle app ka developer, permissions aur source check karein. My Digital Store har third-party APK ki safety ki guarantee nahi deta.</section>
-  </main>
-  <footer><b>My Digital Store</b><span>Independent app directory · Not affiliated with Google Play</span><a href="privacy.html">Privacy & Contact</a></footer>
-  <script src="apps.js"></script><script src="app.js"></script>
+
+<header>
+ <div class="brand">
+  <span class="logo">M</span>
+  <div>My Digital Store
+   <div class="small">Your Apps, Your Digital World</div>
+  </div>
+ </div>
+ <button class="langbtn" onclick="changeLanguage()">🌐 Language</button>
+</header>
+
+<section class="hero">
+ <p class="eyebrow">WELCOME TO YOUR DIGITAL WORLD</p>
+ <h1>FINDORA <span>STORE</span></h1>
+ <p class="subtitle" id="tagline">Discover Apps. Explore More.</p>
+
+ <div class="search">
+  <input id="search" type="search"
+   placeholder="Search apps...">
+  <button class="primary" onclick="document.getElementById('search').focus()">Search</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="ai">
+  <div>
+   <h2>✨ FINDORA AI</h2>
+   <p>Your intelligent app discovery assistant.</p>
+  </div>
+  <button onclick="openAI()">Ask FINDORA AI →</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead">
+  <h2 id="popular">Explore Apps</h2>
+  <span class="muted" id="count"></span>
+ </div>
+ <div class="categories" id="categories"></div>
+ <div class="apps" id="apps"></div>
+
+ <div class="notice">
+  <b>Safety Notice:</b>
+  Always check the developer, permissions and download source
+  before installing any application. Third-party APK safety
+  is not guaranteed by My Digital Store.
+ </div>
+</section>
+
+<footer>
+ <h2>FINDORA STORE</h2>
+ <p>Powered by My Digital Store</p>
+ <p>Independent App Marketplace</p>
+ <a href="privacy.html">Privacy & Contact</a>
+</footer>
+
+<div class="overlay" id="languageScreen">
+ <div class="modal">
+  <h2>🌐 Choose Your Language</h2>
+  <p>Select your preferred language to continue.</p>
+  <select id="language">
+   <option value="en">English</option>
+   <option value="hi">हिन्दी</option>
+   <option value="ur">اردو</option>
+   <option value="bn">বাংলা</option>
+   <option value="pa">ਪੰਜਾਬੀ</option>
+   <option value="mr">मराठी</option>
+   <option value="ta">தமிழ்</option>
+   <option value="te">తెలుగు</option>
+   <option value="gu">ગુજરાતી</option>
+   <option value="kn">ಕನ್ನಡ</option>
+   <option value="ml">മലയാളം</option>
+   <option value="fr">Français</option>
+   <option value="es">Español</option>
+   <option value="ar">العربية</option>
+   <option value="other">Other</option>
+  </select>
+  <button class="primary" onclick="saveLanguage()">Continue →</button>
+ </div>
+</div>
+
+<div class="aiwindow" id="aiwindow">
+ <h3>✨ FINDORA AI</h3>
+ <p class="muted">AI assistant connection will be activated after secure backend setup.</p>
+ <input id="aiQuestion" placeholder="Ask about apps...">
+ <button class="primary" onclick="askAI()">Ask</button>
+ <button onclick="closeAI()">Close</button>
+ <p id="aiReply" class="muted"></p>
+</div>
+
+<script src="apps.js"></script>
+<script src="app.js"></script>
+
+<script>
+const translations={
+ en:{
+ tagline:"Discover Apps. Explore More.",
+ popular:"Explore Apps",
+ search:"Search apps..."
+ },
+ hi:{
+ tagline:"ऐप खोजें। नई दुनिया जानें।",
+ popular:"ऐप खोजें",
+ search:"ऐप खोजें..."
+ }
+};
+
+function applyLanguage(lang){
+ const t=translations[lang]||translations.en;
+ document.getElementById("tagline").textContent=t.tagline;
+ document.getElementById("popular").textContent=t.popular;
+ document.getElementById("search").placeholder=t.search;
+ document.documentElement.lang=lang;
+}
+
+function saveLanguage(){
+ const lang=document.getElementById("language").value;
+ localStorage.setItem("mds-language",lang);
+ applyLanguage(lang);
+ document.getElementById("languageScreen").classList.remove("show");
+}
+
+function changeLanguage(){
+ document.getElementById("languageScreen").classList.add("show");
+}
+
+function openAI(){
+ document.getElementById("aiwindow").style.display="block";
+}
+function closeAI(){
+ document.getElementById("aiwindow").style.display="none";
+}
+function askAI(){
+ const q=document.getElementById("aiQuestion").value.trim();
+ if(!q)return;
+ document.getElementById("aiReply").textContent=
+ "FINDORA AI is not connected yet. Secure AI backend setup is required.";
+}
+
+const saved=localStorage.getItem("mds-language");
+if(saved){
+ document.getElementById("language").value=saved;
+ applyLanguage(saved);
+}else{
+ document.getElementById("languageScreen").classList.add("show");
+}
+</script>
+
 </body>
 </html>
