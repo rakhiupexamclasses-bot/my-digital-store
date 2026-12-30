@@ -1,0 +1,62 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("search");
+  const micButton = document.getElementById("mic");
+  const cards = document.querySelectorAll(".app-card");
+
+  // Search apps
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const query = searchInput.value.toLowerCase().trim();
+
+      cards.forEach(function (card) {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(query) ? "flex" : "none";
+      });
+    });
+  }
+
+  // Voice typing: only converts speech into search text
+  if (micButton) {
+    micButton.addEventListener("click", function () {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        alert("Voice typing is not supported in this browser.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function (event) {
+        const spokenText = event.results[0][0].transcript;
+
+        if (searchInput) {
+          searchInput.value = spokenText;
+          searchInput.dispatchEvent(new Event("input"));
+        }
+      };
+
+      recognition.onerror = function () {
+        alert("Voice typing failed. Please try again.");
+      };
+
+      recognition.start();
+    });
+  }
+
+  // Bottom navigation
+  document.querySelectorAll(".bottom-nav button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      document.querySelectorAll(".bottom-nav button").forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    });
+  });
+});
